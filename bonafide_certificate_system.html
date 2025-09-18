@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bonafide Certificate System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Common Styles */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #4338ca;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+            color: white;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            margin-bottom: 30px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background: #4f46e5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-left: auto;
+        }
+
+        /* Login Page Styles */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .toggle-switch {
+            display: flex;
+            background: #f3f4f6;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 30px;
+        }
+
+        .toggle-option {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .toggle-option.active {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4f46e5;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: flex;
+            gap: 20px;
+            min-height: calc(100vh - 100px);
+        }
+
+        .sidebar {
+            width: 280px;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            height: fit-content;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .sidebar-item {
+            padding: 12px 16px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sidebar-item:hover {
+            background: #f3f4f6;
+        }
+
+        .sidebar-item.active {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .main-content {
+            flex: 1;
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table th,
+        .table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .table th {
+            background: #f9fafb;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-approved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        /* Progress Tracker */
+        .progress-tracker {
+            display: flex;
+            justify-content: between;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .progress-step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .progress-step::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            right: -50%;
+            height: 2px;
+            background: #e5e7eb;
+            z-index: 1;
+        }
+
+        .progress-step:last-child::before {
+            display: none;
+        }
+
+        .progress-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .progress-step.completed .progress-circle {
+            background: #10b981;
+            color: white;
+        }
+
+        .progress-step.active .progress-circle {
+            background: #4f46e5;
+            color: white;
+        }
+
+        /* Certificate Styles */
+        .certificate {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 40px;
+            margin: 20px 0;
+            font-family: 'Times New Roman', serif;
+            line-height: 1.8;
+        }
+
+        .certificate-header {
+            text-align: center;
+            border-bottom: 2px solid #4f46e5;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .certificate-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #4f46e5;
+            margin-bottom: 10px;
+        }
+
+        .certificate-body {
+            font-size: 16px;
+            color: #374151;
+            text-align: justify;
+        }
+
+        .signature-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 50px;
+            padding-top: 20px;
+        }
+
+        .signature-box {
+            text-align: center;
+            width: 200px;
+            border-top: 1px solid #374151;
+            padding-top: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .user-info {
+                margin-left: 0;
+            }
+
+            .login-card {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+
+            .certificate {
+                padding: 20px;
+            }
+
+            .signature-section {
+                flex-direction: column;
+                gap: 30px;
+                align-items: center;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-20 {
+            margin-top: 20px;
+        }
+
+        .mb-20 {
+            margin-bottom: 20px;
+        }
+
+        .flex {
+            display: flex;
+        }
+
+        .gap-10 {
+            gap: 10px;
+        }
+
+        .justify-between {
+            justify-content: space-between;
+        }
+
+        .align-center {
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage" class="page">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo">
+                    <div class="logo-img">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div>
+                        <h2 style="color: #4f46e5; margin-bottom: 5px;">Institute Name</h2>
+                        <p style="color: #6b7280; font-size: 14px;">Bonafide Certificate System</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="toggle-switch">
+                <div class="toggle-option active" onclick="switchLoginMode('student')">
+                    <i class="fas fa-user-graduate"></i> Student Login
+                </div>
+                <div class="toggle-option" onclick="switchLoginMode('staff')">
+                    <i class="fas fa-chalkboard-teacher"></i> Staff Login
+                </div>
+            </div>
+
+            <form id="loginForm">
+                <!-- Student Login Fields -->
+                <div id="studentFields">
+                    <div class="form-group">
+                        <label for="enrollmentNumber">Enrollment Number</label>
+                        <input type="text" class="form-control" id="enrollmentNumber" placeholder="Enter enrollment number">
+                    </div>
+                    <div class="form-group">
+                        <label for="studentPassword">Password</label>
+                        <input type="password" class="form-control" id="studentPassword" placeholder="Enter password">
+                    </div>
+                </div>
+
+                <!-- Staff Login Fields -->
+                <div id="staffFields" class="hidden">
+                    <div class="form-group">
+                        <label for="employeeId">Employee ID</label>
+                        <input type="text" class="form-control" id="employeeId" placeholder="Enter employee ID">
+                    </div>
+                    <div class="form-group">
+                        <label for="staffPassword">Password</label>
+                        <input type="password" class="form-control" id="staffPassword" placeholder="Enter password">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 16px; margin-top: 20px;">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- STUDENT DASHBOARD -->
+<div id="studentDashboard" class="page hidden">
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-img">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <h3 style="color: #4f46e5;">Institute Name</h3>
+                    <p style="color: #6b7280; font-size: 12px;">Bonafide Certificate System</p>
+                </div>
+            </div>
+            <div class="user-info">
+                <span id="studentName">Welcome, John Doe</span>
+                <button class="btn btn-secondary" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <h2 style="margin-bottom: 20px; color: #374151;">
+                <i class="fas fa-tachometer-alt"></i> Student Dashboard
+            </h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 30px;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 20px; border-radius: 12px;">
+                    <h3>Quick Actions</h3>
+                    <button class="btn" onclick="openApplicationModal()" style="background: white; color: #4f46e5; margin-top: 15px;">
+                        <i class="fas fa-file-alt"></i> Apply for Bonafide Certificate
+                    </button>
+                </div>
+            </div>
+
+            <!-- Application Status Tracker -->
+            <div class="card">
+                <h3 style="margin-bottom: 20px; color: #374151;">
+                    <i class="fas fa-list-ul"></i> Application Status
+                </h3>
+                
+                <div class="progress-tracker">
+                    <div class="progress-step completed">
+                        <div class="progress-circle">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <span>Application Submitted</span>
+                    </div>
+                    <div class="progress-step active">
+                        <div class="progress-circle">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <span>Faculty Approval</span>
+                    </div>
+                    <div class="progress-step">
+                        <div class="progress-circle">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <span>Principal Approval</span>
+                    </div>
+                    <div class="progress-step">
+                        <div class="progress-circle">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <span>Certificate Generated</span>
+                    </div>
+                </div>
+
+                <div style="background: #f9fafb; padding: 20px; border-radius: 8px; margin-top: 20px;">
+                    <p><strong>Current Status:</strong> <span class="status-badge status-pending">Under Faculty Review</span></p>
+                    <p><strong>Application ID:</strong> BF2024001</p>
+                    <p><strong>Applied Date:</strong> January 15, 2024</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- STAFF DASHBOARD -->
+<div id="staffDashboard" class="page hidden">
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-img">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <h3 style="color: #4f46e5;">Institute Name</h3>
+                    <p style="color: #6b7280; font-size: 12px;">Staff Portal</p>
+                </div>
+            </div>
+            <div class="user-info">
+                <span id="staffName">Welcome, Prof. Smith</span>
+                <button class="btn btn-secondary" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard">
+            <div class="sidebar">
+                <h4 style="margin-bottom: 20px; color: #374151;">Navigation</h4>
+                <div class="sidebar-item active" onclick="showStaffSection('pending')">
+                    <i class="fas fa-clock"></i>
+                    <span>Pending Requests</span>
+                    <span style="background: #ef4444; color: white; border-radius: 12px; padding: 2px 8px; font-size: 12px; margin-left: auto;">5</span>
+                </div>
+                <div class="sidebar-item" onclick="showStaffSection('approved')">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Approved</span>
+                </div>
+                <div class="sidebar-item" onclick="showStaffSection('rejected')">
+                    <i class="fas fa-times-circle"></i>
+                    <span>Rejected</span>
+                </div>
+                <div class="sidebar-item" onclick="showStaffSection('all')">
+                    <i class="fas fa-list"></i>
+                    <span>All Requests</span>
+                </div>
+            </div>
+
+            <div class="main-content">
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h2 style="color: #374151;">
+                            <i class="fas fa-file-alt"></i> Certificate Requests
+                        </h2>
+                        <div style="display: flex; gap: 10px;">
+                            <select class="form-control" style="width: auto;">
+                                <option>All Status</option>
+                                <option>Pending</option>
+                                <option>Approved</option>
+                                <option>Rejected</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Request ID</th>
+                                    <th>Student Name</th>
+                                    <th>Branch</th>
+                                    <th>Purpose</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>BF2024001</td>
+                                    <td>John Doe</td>
+                                    <td>Computer Science</td>
+                                    <td>Scholarship Application</td>
+                                    <td>Jan 15, 2024</td>
+                                    <td><span class="status-badge status-pending">Pending</span></td>
+                                    <td>
+                                        <button class="btn btn-primary" onclick="viewRequest('BF2024001')" style="padding: 8px 12px; font-size: 12px;">
+                                            <i class="fas fa-eye"></i> View
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>BF2024002</td>
+                                    <td>Jane Smith</td>
+                                    <td>Electronics</td>
+                                    <td>Higher Studies</td>
+                                    <td>Jan 14, 2024</td>
+                                    <td><span class="status-badge status-approved">Approved</span></td>
+                                    <td>
+                                        <button class="btn btn-primary" onclick="viewRequest('BF2024002')" style="padding: 8px 12px; font-size: 12px;">
+                                            <i class="fas fa-eye"></i> View
+                                        </button>
+                                    </td>
+                                </tr>
+                                <!-- More rows would be populated via backend integration -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CERTIFICATE PAGE -->
+<div id="certificatePage" class="page hidden">
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-img">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <h3 style="color: #4f46e5;">Institute Name</h3>
+                    <p style="color: #6b7280; font-size: 12px;">Bonafide Certificate</p>
+                </div>
+            </div>
+            <div class="user-info">
+                <button class="btn btn-secondary" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button class="btn btn-primary" onclick="downloadPDF()">
+                    <i class="fas fa-download"></i> Download PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="certificate">
+            <div class="certificate-header">
+                <div class="logo" style="justify-content: center; margin-bottom: 20px;">
+                    <div class="logo-img" style="width: 80px; height: 80px; font-size: 30px;">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                </div>
+                <h1>XYZ INSTITUTE OF TECHNOLOGY</h1>
+                <p style="font-size: 16px; margin: 10px 0;">Affiliated to ABC University</p>
+                <div class="certificate-title">BONAFIDE CERTIFICATE</div>
+                <p style="font-size: 14px; color: #6b7280;">Certificate No: BF/2024/001</p>
+            </div>
+
+            <div class="certificate-body">
+                <p style="margin-bottom: 20px;">To Whom It May Concern,</p>
+                
+                <p style="margin-bottom: 20px;">
+                    This is to certify that <strong>Mr./Ms. John Doe</strong>, son/daughter of 
+                    <strong>Mr. Richard Doe</strong>, is a bonafide student of this institute.
+                </p>
+
+                <div style="margin: 30px 0;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 10px 0; font-weight: bold;">Enrollment Number:</td>
+                            <td style="padding: 10px 0;">2021CSE001</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 10px 0; font-weight: bold;">Branch:</td>
+                            <td style="padding: 10px 0;">Computer Science & Engineering</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 10px 0; font-weight: bold;">Current Semester:</td>
+                            <td style="padding: 10px 0;">6th Semester</td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #e5e7eb;">
+                            <td style="padding: 10px 0; font-weight: bold;">Academic Year:</td>
+                            <td style="padding: 10px 0;">2023-2024</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px 0; font-weight: bold;">Purpose:</td>
+                            <td style="padding: 10px 0;">Scholarship Application</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <p style="margin-bottom: 20px;">
+                    The student is of good character and conduct. This certificate is issued on request 
+                    for the purpose mentioned above.
+                </p>
+
+                <p style="margin-bottom: 30px;">
+                    <strong>Date of Issue:</strong> January 18, 2024
+                </p>
+            </div>
+
+            <div class="signature-section">
+                <div class="signature-box">
+                    <strong>Registrar</strong><br>
+                    <small>XYZ Institute of Technology</small>
+                </div>
+                <div class="signature-box">
+                    <strong>Principal</strong><br>
+                    <small>XYZ Institute of Technology</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- APPLICATION MODAL -->
+<div id="applicationModal" class="modal">
+    <div class="modal-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 style="color: #374151;">Apply for Bonafide Certificate</h3>
+            <button onclick="closeApplicationModal()" style="background: none; border: none; font-size: 20px; cursor: pointer;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <form id="applicationForm">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                <div class="form-group">
+                    <label>Student Name</label>
+                    <input type="text" class="form-control" value="John Doe" readonly style="background: #f9fafb;">
+                </div>
+                <div class="form-group">
+                    <label>Enrollment Number</label>
+                    <input type="text" class="form-control" value="2021CSE001" readonly style="background: #f9fafb;">
+                </div>
+                <div class="form-group">
+                    <label>Branch</label>
+                    <input type="text" class="form-control" value="Computer Science & Engineering" readonly style="background: #f9fafb;">
+                </div>
+                <div class="form-group">
+                    <label>Current Semester</label>
+                    <input type="text" class="form-control" value="6th Semester" readonly style="background: #f9fafb;">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="backlogs">Number of Backlogs (if any)</label>
+                <input type="number" class="form-control" id="backlogs" placeholder="Enter number of backlogs" min="0">
+            </div>
+
+            <div class="form-group">
+                <label for="purpose">Purpose</label>
+                <select class="form-control" id="purpose">
+                    <option value="">Select Purpose</option>
+                    <option value="scholarship">Scholarship Application</option>
+                    <option value="higher_studies">Higher Studies</option>
+                    <option value="job">Job Application</option>
+                    <option value="bank_loan">Bank Loan</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="fileUpload">Upload Supporting Documents (if required)</label>
+                <input type="file" class="form-control" id="fileUpload" multiple accept=".pdf,.jpg,.jpeg,.png">
+                <small style="color: #6b7280;">Accepted formats: PDF, JPG, PNG (Max 5MB each)</small>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="declaration" required style="margin-right: 10px;">
+                    I hereby declare that all the information provided above is true and correct to the best of my knowledge.
+                </label>
+            </div>
+
+            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 30px;">
+                <button type="button" class="btn btn-secondary" onclick="closeApplicationModal()">
+                    Cancel
+                </button>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-paper-plane"></i> Submit Application
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- REQUEST DETAIL MODAL -->
+<div id="requestDetailModal" class="modal">
+    <div class="modal-content" style="max-width: 800px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 style="color: #374151;">Request Details - BF2024001</h3>
+            <button onclick="closeRequestDetailModal()" style="background: none; border: none; font-size: 20px; cursor: pointer;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+            <div>
+                <h4 style="color: #374151; margin-bottom: 15px;">Student Information</h4>
+                <div style="background: #f9fafb; padding: 20px; border-radius: 8px;">
+                    <p><strong>Name:</strong> John Doe</p>
+                    <p><strong>Enrollment:</strong> 2021CSE001</p>
+                    <p><strong>Branch:</strong> Computer Science & Engineering</p>
+                    <p><strong>Semester:</strong> 6th Semester</p>
+                    <p><strong>Backlogs:</strong> 0</p>
+                </div>
+            </div>
+            
+            <div>
+                <h4 style="color: #374151; margin-bottom: 15px;">Application Details</h4>
+                <div style="background: #f9fafb; padding: 20px; border-radius: 8px;">
+                    <p><strong>Purpose:</strong> Scholarship Application</p>
+                    <p><strong>Applied Date:</strong> January 15, 2024</p>
+                    <p><strong>Status:</strong> <span class="status-badge status-pending">Pending</span></p>
+                    <p><strong>Documents:</strong> <a href="#" style="color: #4f46e5;">View Attachments</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <h4 style="color: #374151; margin-bottom: 15px;">Action Required</h4>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <button class="btn btn-success" onclick="approveRequest('BF2024001')">
+                    <i class="fas fa-check"></i> Approve
+                </button>
+                <button class="btn btn-danger" onclick="rejectRequest('BF2024001')">
+                    <i class="fas fa-times"></i> Reject
+                </button>
+                <button class="btn btn-primary" onclick="showCertificate('BF2024001')">
+                    <i class="fas fa-eye"></i> Preview Certificate
+                </button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="actionComment">Comments (Optional)</label>
+            <textarea class="form-control" id="actionComment" rows="3" placeholder="Add any comments or feedback..."></textarea>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Global variables for current user and state
+    let currentUser = null;
+    let loginMode = 'student';
+
+    // Initialize the application
+    document.addEventListener('DOMContentLoaded', function() {
+        showPage('loginPage');
+    });
+
+    // Page navigation functions
+    function showPage(pageId) {
+        // Hide all pages
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.add('hidden');
+        });
+        
+        // Show selected page
+        document.getElementById(pageId).classList.remove('hidden');
+        
+        // Update body background for different pages
+        if (pageId === 'loginPage') {
+            document.body.style.background = 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)';
+        } else {
+            document.body.style.background = '#f3f4f6';
+        }
+    }
+
+    // Login mode switching
+    function switchLoginMode(mode) {
+        loginMode = mode;
+        
+        // Update toggle buttons
+        document.querySelectorAll('.toggle-option').forEach(option => {
+            option.classList.remove('active');
+        });
+        event.target.classList.add('active');
+        
+        // Show/hide appropriate form fields
+        if (mode === 'student') {
+            document.getElementById('studentFields').classList.remove('hidden');
+            document.getElementById('staffFields').classList.add('hidden');
+        } else {
+            document.getElementById('studentFields').classList.add('hidden');
+            document.getElementById('staffFields').classList.remove('hidden');
+        }
+    }
+
+    // Login form submission
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // TODO: Add backend API integration here
+        // For now, simulate login based on mode
+        
+        if (loginMode === 'student') {
+            const enrollment = document.getElementById('enrollmentNumber').value;
+            const password = document.getElementById('studentPassword').value;
+            
+            if (enrollment && password) {
+                // Simulate successful student login
+                currentUser = {
+                    type: 'student',
+                    name: 'John Doe',
+                    enrollment: enrollment
+                };
+                showPage('studentDashboard');
+            } else {
+                alert('Please enter enrollment number and password');
+            }
+        } else {
+            const employeeId = document.getElementById('employeeId').value;
+            const password = document.getElementById('staffPassword').value;
+            
+            if (employeeId && password) {
+                // Simulate successful staff login
+                currentUser = {
+                    type: 'staff',
+                    name: 'Prof. Smith',
+                    employeeId: employeeId,
+                    role: 'Faculty' // Could be Faculty, HOD, Principal, Student Section
+                };
+                showPage('staffDashboard');
+            } else {
+                alert('Please enter employee ID and password');
+            }
+        }
+    });
+
+    // Logout function
+    function logout() {
+        currentUser = null;
+        showPage('loginPage');
+        
+        // Reset form fields
+        document.getElementById('loginForm').reset();
+        
+        // Reset to student mode
+        switchLoginMode('student');
+    }
+
+    // Application modal functions
+    function openApplicationModal() {
+        document.getElementById('applicationModal').classList.add('show');
+    }
+
+    function closeApplicationModal() {
+        document.getElementById('applicationModal').classList.remove('show');
+        document.getElementById('applicationForm').reset();
+    }
+
+    // Application form submission
+    document.getElementById('applicationForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // TODO: Add backend API integration here
+        // Validate form data
+        const purpose = document.getElementById('purpose').value;
+        const declaration = document.getElementById('declaration').checked;
+        
+        if (!purpose) {
+            alert('Please select a purpose');
+            return;
+        }
+        
+        if (!declaration) {
+            alert('Please accept the declaration');
+            return;
+        }
+        
+        // Simulate successful submission
+        alert('Application submitted successfully! Your application ID is BF2024001');
+        closeApplicationModal();
+        
+        // TODO: Refresh dashboard to show new application status
+    });
+
+    // Staff dashboard functions
+    function showStaffSection(section) {
+        // Update active sidebar item
+        document.querySelectorAll('.sidebar-item').forEach(item => {
+            item.classList.remove('active');
+        });
+        event.target.classList.add('active');
+        
+        // TODO: Filter table data based on section
+        console.log('Showing section:', section);
+        
+        // This would typically make an API call to fetch filtered data
+        // For now, we'll just update the table heading
+        const heading = document.querySelector('.main-content h2');
+        const sectionNames = {
+            'pending': 'Pending Requests',
+            'approved': 'Approved Requests', 
+            'rejected': 'Rejected Requests',
+            'all': 'All Requests'
+        };
+        heading.innerHTML = `<i class="fas fa-file-alt"></i> ${sectionNames[section] || 'Certificate Requests'}`;
+    }
+
+    // Request detail modal functions
+    function viewRequest(requestId) {
+        // TODO: Fetch request details from backend API
+        document.getElementById('requestDetailModal').classList.add('show');
+        console.log('Viewing request:', requestId);
+    }
+
+    function closeRequestDetailModal() {
+        document.getElementById('requestDetailModal').classList.remove('show');
+    }
+
+    function approveRequest(requestId) {
+        const comment = document.getElementById('actionComment').value;
+        
+        // TODO: Send approval to backend API
+        console.log('Approving request:', requestId, 'Comment:', comment);
+        
+        alert('Request approved successfully!');
+        closeRequestDetailModal();
+        
+        // TODO: Refresh the table data
+    }
+
+    function rejectRequest(requestId) {
+        const comment = document.getElementById('actionComment').value;
+        
+        if (!comment.trim()) {
+            alert('Please provide a comment for rejection');
+            return;
+        }
+        
+        // TODO: Send rejection to backend API
+        console.log('Rejecting request:', requestId, 'Comment:', comment);
+        
+        alert('Request rejected successfully!');
+        closeRequestDetailModal();
+        
+        // TODO: Refresh the table data
+    }
+
+    function showCertificate(requestId) {
+        // TODO: Fetch certificate data and populate template
+        showPage('certificatePage');
+        closeRequestDetailModal();
+    }
+
+    // Certificate functions
+    function goBack() {
+        if (currentUser && currentUser.type === 'student') {
+            showPage('studentDashboard');
+        } else if (currentUser && currentUser.type === 'staff') {
+            showPage('staffDashboard');
+        } else {
+            showPage('loginPage');
+        }
+    }
+
+    function downloadPDF() {
+        // TODO: Generate and download PDF certificate
+        // This would typically call a backend API to generate PDF
+        alert('PDF download functionality will be implemented with backend integration');
+        
+        console.log('Downloading certificate PDF...');
+        
+        // For demo purposes, you could use libraries like jsPDF or html2pdf
+        // window.print(); // Simple alternative for now
+    }
+
+    // Utility functions for future backend integration
+    
+    // API call wrapper (to be implemented with actual backend)
+    async function apiCall(endpoint, method = 'GET', data = null) {
+        try {
+            const options = {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    // Add authentication headers here
+                    'Authorization': `Bearer ${localStorage.getItem('authToken')}`
+                }
+            };
+            
+            if (data && (method === 'POST' || method === 'PUT')) {
+                options.body = JSON.stringify(data);
+            }
+            
+            const response = await fetch(`/api/${endpoint}`, options);
+            
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            
+            return await response.json();
+        } catch (error) {
+            console.error('API call failed:', error);
+            throw error;
+        }
+    }
+
+    // File upload handler
+    document.getElementById('fileUpload').addEventListener('change', function(e) {
+        const files = Array.from(e.target.files);
+        const maxSize = 5 * 1024 * 1024; // 5MB
+        const allowedTypes = ['application/pdf', 'image/jpeg', 'image/jpg', 'image/png'];
+        
+        for (let file of files) {
+            if (file.size > maxSize) {
+                alert(`File ${file.name} is too large. Maximum size is 5MB.`);
+                e.target.value = '';
+                return;
+            }
+            
+            if (!allowedTypes.includes(file.type)) {
+                alert(`File ${file.name} has invalid type. Only PDF, JPG, and PNG files are allowed.`);
+                e.target.value = '';
+                return;
+            }
+        }
+        
+        // TODO: Upload files to server
+        console.log('Files selected:', files);
+    });
+
+    // Form validation helpers
+    function validateForm(formId) {
+        const form = document.getElementById(formId);
+        const requiredFields = form.querySelectorAll('[required]');
+        
+        for (let field of requiredFields) {
+            if (!field.value.trim()) {
+                field.focus();
+                alert(`Please fill in the ${field.labels[0].textContent} field`);
+                return false;
+            }
+        }
+        
+        return true;
+    }
+
+    // Close modals when clicking outside
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('modal')) {
+            e.target.classList.remove('show');
+        }
+    });
+
+    // Keyboard navigation for modals
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            document.querySelectorAll('.modal.show').forEach(modal => {
+                modal.classList.remove('show');
+            });
+        }
+    });
+
+    // Auto-save form data to prevent loss (using sessionStorage for demo)
+    function autoSaveFormData(formId) {
+        const form = document.getElementById(formId);
+        const formData = new FormData(form);
+        const data = Object.fromEntries(formData.entries());
+        
+        // Note: In production, you might want to save to server instead
+        sessionStorage.setItem(`formData_${formId}`, JSON.stringify(data));
+    }
+
+    function loadSavedFormData(formId) {
+        const savedData = sessionStorage.getItem(`formData_${formId}`);
+        if (savedData) {
+            const data = JSON.parse(savedData);
+            const form = document.getElementById(formId);
+            
+            Object.keys(data).forEach(key => {
+                const field = form.querySelector(`[name="${key}"]`);
+                if (field) {
+                    field.value = data[key];
+                }
+            });
+        }
+    }
+
+    // Print certificate functionality
+    function printCertificate() {
+        const certificateContent = document.querySelector('.certificate');
+        const printWindow = window.open('', '_blank');
+        
+        printWindow.document.write(`
+            <html>
+                <head>
+                    <title>Bonafide Certificate</title>
+                    <style>
+                        body { font-family: 'Times New Roman', serif; margin: 20px; }
+                        .certificate { max-width: 800px; margin: 0 auto; }
+                        /* Add certificate-specific print styles here */
+                    </style>
+                </head>
+                <body>
+                    ${certificateContent.outerHTML}
+                </body>
+            </html>
+        `);
+        
+        printWindow.document.close();
+        printWindow.print();
+        printWindow.close();
+    }
+
+    // Error handling for network requests
+    window.addEventListener('unhandledrejection', function(e) {
+        console.error('Unhandled promise rejection:', e.reason);
+        
+        // Show user-friendly error message
+        if (e.reason.message.includes('Failed to fetch')) {
+            alert('Network error. Please check your internet connection and try again.');
+        } else {
+            alert('An error occurred. Please try again later.');
+        }
+    });
+
+    // Success notification system (can be enhanced with toast notifications)
+    function showNotification(message, type = 'success') {
+        // TODO: Implement toast notification system
+        // For now, using simple alert
+        alert(message);
+        
+        console.log(`${type.toUpperCase()}: ${message}`);
+    }
+
+    // Debounce function for search/filter inputs
+    function debounce(func, wait) {
+        let timeout;
+        return function executedFunction(...args) {
+            const later = () => {
+                clearTimeout(timeout);
+                func(...args);
+            };
+            clearTimeout(timeout);
+            timeout = setTimeout(later, wait);
+        };
+    }
+
+    // Search functionality for tables
+    const searchTable = debounce(function(searchTerm) {
+        // TODO: Implement table search/filter
+        console.log('Searching for:', searchTerm);
+    }, 300);
+
+    // Mobile menu toggle (for responsive design)
+    function toggleMobileMenu() {
+        const sidebar = document.querySelector('.sidebar');
+        sidebar.classList.toggle('mobile-open');
+    }
+
+    // Add mobile menu styles
+    const mobileStyles = `
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                height: 100vh;
+                z-index: 999;
+                transition: left 0.3s ease;
+            }
+            
+            .sidebar.mobile-open {
+                left: 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                background: none;
+                border: none;
+                font-size: 20px;
+                cursor: pointer;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+    `;
+    
+    const styleSheet = document.createElement('style');
+    styleSheet.textContent = mobileStyles;
+    document.head.appendChild(styleSheet);
+
+    // Add mobile menu button to header
+    function addMobileMenuButton() {
+        const userInfo = document.querySelector('.user-info');
+        const mobileBtn = document.createElement('button');
+        mobileBtn.className = 'mobile-menu-btn';
+        mobileBtn.innerHTML = '<i class="fas fa-bars"></i>';
+        mobileBtn.onclick = toggleMobileMenu;
+        userInfo.prepend(mobileBtn);
+    }
+
+    // Initialize mobile menu on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        addMobileMenuButton();
+    });
+
+</script>
+
+</body>
+</html>
